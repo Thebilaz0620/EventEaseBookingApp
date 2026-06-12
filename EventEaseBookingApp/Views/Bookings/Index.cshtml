@@ -1,0 +1,156 @@
+@model IEnumerable<EventEaseBookingApp.Models.Bookings>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Bookings</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+@*Search code*@
+<form asp-action="Index" method="get">
+
+    <div class="row mb-3">
+
+        <div class="col-md-4">
+            <input type="text"
+                   name="searchString"
+                   class="form-control"
+                   placeholder="Search Event Name..." />
+        </div>
+
+        <div class="col-md-2">
+            <input type="submit"
+                   value="Search"
+                   class="btn btn-primary" />
+        </div>
+
+    </div>
+
+    <form method="get">
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <input type="text"
+                       name="searchString"
+                       class="form-control"
+                       placeholder="Search Booking ID or Event Name" />
+            </div>
+
+            <div class="col-md-3">
+                <select name="eventTypeId"
+                        asp-items="ViewBag.EventTypes"
+                        class="form-control">
+
+                    <option value="">
+                        All Event Types
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <input type="date"
+                       name="startDate"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <input type="date"
+                       name="endDate"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit"
+                        class="btn btn-primary">
+                    Filter
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+    <br />
+    
+    </form>
+
+<table class="table">
+    <thead>
+        <tr>
+            @*<th>
+                @Html.DisplayNameFor(model => model.BookingDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventId)
+
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Event)
+            </th>
+            <th></th>*@
+
+
+            <th>Event Name</th>
+            <th>Event Type</th>
+            <th>Venue Name</th>
+            <th>Event Date</th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.BookingDate)
+            </th>
+
+            <th>
+                Event Name
+            </th>
+
+            <th></th>
+
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            @*<td>
+                @Html.DisplayFor(model => item.BookingDate)
+     
+            </td>
+           
+            <td>
+                    
+                @Html.DisplayFor(model => item.EventId)
+                   
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Event)
+            </td>*@
+
+               @* <td>
+                    @Html.DisplayFor(modelItem => item.BookingDate)
+                </td>
+
+                <td>
+                    @item.Event?.EventName
+                </td>*@
+
+                <td>@item.BookingId</td>
+                <td>@item.BookingDate.ToShortDateString()</td>
+                <td>@item.Event?.EventName</td>
+                <td>@item.Event?.EventType?.TypeName</td>
+                <td>@item.Event?.Venue?.VenueName</td>
+                <td>@item.Event?.EventDate.ToShortDateString()</td>
+
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.BookingId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.BookingId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.BookingId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

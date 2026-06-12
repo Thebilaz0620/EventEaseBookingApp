@@ -1,0 +1,106 @@
+@model IEnumerable<EventEaseBookingApp.Models.Events>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Events</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+
+@*Search code*@
+<form asp-action="Index" method="get">
+
+    <div class="row mb-3">
+
+        <div class="col-md-4">
+            <input type="text"
+                   name="searchString"
+                   class="form-control"
+                   placeholder="Search Event Name or Description...." />
+        </div>
+
+        <div class="col-md-2">
+            <input type="submit"
+                   value="Search"
+                   class="btn btn-primary" />
+        </div>
+
+    </div>
+
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EventName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ImageUrl)
+            </th>
+            @*<th>
+                @Html.DisplayNameFor(model => model.VenueId)
+            </th>*@
+            @*<th>
+                @Html.DisplayNameFor(model => model.Venue)
+            </th>*@
+
+            <th>
+                Venue Name
+            </th>
+
+            <th>Event Type</th>
+
+            <th>Image</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.EventName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.EventDate)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ImageUrl)
+            </td>
+            @*<td>
+                @Html.DisplayFor(model => item.VenueId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Venue)
+            </td>*@
+
+                <td>
+                    @item.Venue?.VenueName
+                </td>
+                <td>@item.EventType?.TypeName</td>
+                <td>
+                    <img src="@item.ImageUrl"
+                         width="120"
+                         height="80" />
+                </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.EventId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.EventId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.EventId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
